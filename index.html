@@ -118,6 +118,9 @@ ul.plain{margin:6px 0 0;padding-left:1.2em}
 .mk.mini img,.mk.mini .ic,.mk.mini .lb{display:none}
 .mk.mini .num{position:static;min-width:0;height:auto;background:none;border:0;font-size:12px;line-height:1;padding:0}
 .mk.nolb .lb{display:none}
+.mk.chg{width:34px;height:34px;margin:-17px 0 0 -17px;background:#1f9d55;border:2.5px solid #fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.mk.chg .ic{width:18px;height:18px;color:#fff;fill:#fff}
+.ctl button#chg[aria-pressed="true"]{background:#1f9d55;color:#fff}
 .ctl.closed button:not(#ctlToggle){display:none}
 .ctl #ctlToggle{background:#18233a;color:#fff}
 .al{background:#3d63c9;color:#fff;text-shadow:none;font-size:12px;letter-spacing:.04em;padding:2px 11px;border-radius:99px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -166,6 +169,7 @@ body{margin:0}
   #nextbar{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:16px;padding:6px 12px;margin-bottom:6px;min-height:52px;align-content:center}
   #nextbar>b,#nextbar>span{grid-column:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
   #nextbar span{font-size:14px}
+  #nextbar>span.empty{grid-column:1/-1;white-space:normal;font-size:15px;color:var(--ink)}
   #nextbar button{grid-column:2;grid-row:1/3;align-self:center;margin:0;min-height:44px;font-size:15px;padding:4px 16px}
   .ac{min-height:44px;font-size:15px;padding:6px 16px}
   #areas{margin-bottom:6px}
@@ -229,6 +233,7 @@ body{margin:0}
       <button data-view="low" aria-pressed="false">低い視点</button>
       <button id="spin" aria-pressed="false">自動で回す</button>
       <button id="gps" aria-pressed="false">GPS現在地</button>
+      <button id="chg" aria-pressed="false">充電スポット</button>
       <button id="here" aria-pressed="false">今ここ</button>
     </div>
     <div class="hint" id="hint">1本指: 移動<br>2本指: ピンチで拡大縮小、ひねって回転、上下で傾き<br>番号をタップで詳細</div>
@@ -270,7 +275,9 @@ body{margin:0}
 <section id="info">
   <h2>その日の前提</h2>
   <dl>
-    <div><dt>営業時間</dt><dd>9:00〜21:00 と出ているサイトが複数。<span class="note">直前に変わることがあるので、前日に公式で確認。</span></dd></div>
+    <div><dt>営業時間</dt><dd>9:00〜21:00。公式の運営時間ページで確認。<span class="note">直前に変わることがあるので、当日の朝にアプリでも見る。開園前に入園が始まることもある。</span></dd></div>
+    <div><dt>運休</dt><dd>行く予定の7つの乗り物は、12月は休止の予定がありません(castel.jpの休止カレンダー 12/4時点)。<span class="note">ピーターパンは1/6から、ホーンテッドは1/8から休止。当日の運営状況はアプリで見る。</span></dd></div>
+    <div><dt>充電</dt><dd>地図の「充電スポット」で、ChargeSPOT(モバイルバッテリーのレンタル)の場所を出せます。<span class="note">アプリを前日までに入れておく。6時間未満で350〜1,200円、現金は不可。</span></dd></div>
     <div><dt>混雑</dt><dd>予想は「とても混雑」。チケットが12月でいちばん高い12,400円の日。</dd></div>
     <div><dt>天気</dt><dd>Yahoo!天気で最高18℃・最低8℃、晴れ時々曇り(12/2時点)。<span class="note">朝晩は8℃まで下がる。前日にもう一度見る。</span></dd></div>
     <div><dt>イベント</dt><dd>ディズニー・クリスマスは12/25まで。城前にジョリーフード・プラザ。</dd></div>
@@ -286,7 +293,7 @@ body{margin:0}
   <details><summary>前日までに</summary><ul class="plain">
     <li>チケットを買ってアプリに登録、入園日を設定</li>
     <li>プレミアアクセス用の支払い方法をアプリに入れておく</li>
-    <li>モバイルバッテリー(待ち時間確認でスマホが減る)</li>
+    <li>モバイルバッテリー(待ち時間確認とGPSでスマホが減る)。足りなくなったらChargeSPOTのアプリを入れておく</li>
     <li>最低8℃なので、朝と夜用の上着・手袋。雨具は念のため</li>
   </ul></details>
   <details><summary>当日の動き方</summary><ul class="plain">
@@ -339,13 +346,26 @@ const ICON={
  gyoza:'<path d="M3 16c0-5 4-9 9-9s9 4 9 9z"/><path d="M7 16v-3M10 16v-5M13 16v-5M16 16v-3"/>',
  popcorn:'<path d="M6 11h12l-1.5 10h-9z"/><path d="M9 11v10M15 11v10"/><circle cx="8" cy="8" r="2.5"/><circle cx="12" cy="6.5" r="2.5"/><circle cx="16" cy="8" r="2.5"/>',
  pretzel:'<path d="M12 20c-4 0-8-3-6-8 1.5-4 6-1 6 2 0-3 4.5-6 6-2 2 5-2 8-6 8z"/><path d="M8 11c1-4 7-4 8 0"/>',
- plus:'<path d="M12 6v12M6 12h12"/>'
+ plus:'<path d="M12 6v12M6 12h12"/>',
+ bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>'
 };
 const icon=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+(ICON[k]||"")+'</svg>';
 const thumb=id=>{const s=SPOTS[id];return s.img?'<img src="img/'+s.img+'.jpg" alt="" loading="lazy">':icon(s.icon)};
 let toastTimer;
 const toast=t=>{const e=document.querySelector("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("on"),2200)};
 {const d=Math.ceil((new Date(2026,11,5)-new Date().setHours(0,0,0,0))/86400000);document.querySelector("#cd").textContent=d>1?"あと"+d+"日":d===1?"いよいよ明日":d===0?"今日!":"思い出"}
+/* ChargeSPOT(モバイルバッテリーのレンタル機)。場所は castel.jp の案内から。座標は近くの施設を目安にした概算 */
+const CHARGES=[
+ {n:"入口付近(メインストリートハウス横のコインロッカー内)",lat:35.6351,lon:139.8787},
+ {n:"入口付近(宅配センター横のコインロッカー内)",lat:35.6351,lon:139.8795},
+ {n:"ワールドバザール(イーストサイド・カフェ左横)",lat:35.6343,lon:139.8801},
+ {n:"アドベンチャーランド(ラ・プティート・パフュームリー横のトイレ入口)",lat:35.6338,lon:139.8812},
+ {n:"クリッターカントリー(ラケッティのラクーンサルーン横のトイレ入口)",lat:35.6305,lon:139.8835},
+ {n:"ファンタジーランド(ミッキーのフィルハーマジック出口横)",lat:35.6315,lon:139.8806},
+ {n:"ファンタジーランド(ピノキオの冒険旅行の左横)",lat:35.63175,lon:139.88135},
+ {n:"ファンタジーランド(キャプテンフックス・ギャレーの左横)",lat:35.63205,lon:139.88225},
+ {n:"トゥモローランド(コズミック・エンカウンターの右横)",lat:35.633,lon:139.8788}
+];
 const ALTS=[
  {n:"チョコチュロス別の売り場: ペコスビル・カフェ",lat:35.63272,lon:139.88182},
  {n:"チョコチュロス別の売り場: ラ・タベルヌ・ド・ガストン",lat:35.63105,lon:139.87922},
@@ -787,6 +807,13 @@ tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
     const b=mk("food alt",{icon:"plus"},"",a.n,()=>showAlt(a));
     pins.push({el:b,pos:new THREE.Vector3(q.x,18,q.z),alt:a});
   });
+  let isChargeShown=false;
+  CHARGES.forEach(c=>{
+    const q=ll(c.lat,c.lon);
+    const b=mk("chg",{icon:"bolt"},"",c.n,()=>showCharge(c));
+    pins.push({el:b,pos:new THREE.Vector3(q.x,16,q.z),chg:c});
+  });
+  $("#chg").addEventListener("click",e=>{isChargeShown=!isChargeShown;e.currentTarget.setAttribute("aria-pressed",isChargeShown);if(!isChargeShown)close()});
   const labels=AREAS.map((a,i)=>{const q=ll(a[1],a[2]);const d=document.createElement("div");d.className="al";d.textContent=a[0];d.style.background="#"+AREACOL[i].toString(16).padStart(6,"0");overlay.appendChild(d);return{el:d,pos:new THREE.Vector3(q.x,60,q.z)}});
   // 地図の外にエリアの一覧を出す。タップでそのエリアへ飛ぶ
   const areaBar=$("#areas");
@@ -834,7 +861,7 @@ tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
     if(meMesh){scene.remove(meMesh);meMesh.geometry.dispose();meMesh=null}
     const i=nextIndex();
     pins.forEach(p=>p.el.classList.toggle("next",p.step===i));
-    if(!me){nextbar.innerHTML='<b>今ここ</b>を押して地図をタップすると、次の場所までの道のりが出ます。';mePin.el.style.display="none";return}
+    if(!me){nextbar.innerHTML='<span class="empty">メニューの「GPS現在地」を押すと、現在地から次の場所までの道のりが出ます。</span>';mePin.el.style.display="none";return}
     if(i<0){nextbar.textContent="順路は全部終わりです。";return}
     const t=P[STEPS[i].id],w=walk(me,t);
     const b=new Builder(),flatPts=[];w.pts.forEach(p=>flatPts.push(p[0],p[1]));
@@ -902,6 +929,11 @@ tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
   function showAlt(a){
     selected=-1;pins.forEach(p=>p.el.classList.remove("sel"));
     card.innerHTML='<button class="x" aria-label="閉じる">×</button><h3>'+esc(a.n)+'</h3><div class="meta">食べ物の別の売り場</div><p>売り切れや休止のときの代わりの場所です。販売の有無は当日アプリで確認。</p>';
+    card.classList.add("on");card.querySelector(".x").addEventListener("click",close);
+  }
+  function showCharge(c){
+    selected=-1;pins.forEach(p=>p.el.classList.remove("sel"));
+    card.innerHTML='<button class="x" aria-label="閉じる">×</button><h3>充電スポット(ChargeSPOT)</h3><div class="meta">'+esc(c.n)+'</div><p>モバイルバッテリーのレンタル。「ChargeSPOT」アプリで借りる(現金は不可、カードやキャリア決済)。6時間未満で350〜1,200円。借りる前にアプリで空きを確認。位置は目安です。</p>';
     card.classList.add("on");card.querySelector(".x").addEventListener("click",close);
   }
   function close(){card.classList.remove("on");selected=-1;pins.forEach(p=>p.el.classList.remove("sel"))}
@@ -972,6 +1004,7 @@ tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
     // 遠すぎるときはエリア名だけ、近いときは別売り場も出す
     const dist=camera.position.distanceTo(controls.target);
     for(const p of pins)if(p.alt&&dist>900)p.el.style.display="none";
+    for(const p of pins)if(p.chg&&!isChargeShown)p.el.style.display="none";
     // エリア名のラベルは、ピンに重なるときと近づいたときは隠す(名前は上のエリア一覧にある)
     for(const l of labels){
       const halfW=l.el.textContent.length*6+14;
