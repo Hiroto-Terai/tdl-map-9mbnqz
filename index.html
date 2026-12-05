@@ -246,7 +246,7 @@ body{margin:0}
 </section>
 
 <section id="route">
-  <p>10時入園で、道に沿って歩いた距離から徒歩の時間を出しています。時刻は目安です。モンスターズ・インクは14時のプレミアアクセスが取れているので、その時間に合わせています。各行の「いま」はリアルタイムの待ち時間です。「地図で見る」で3Dの該当地点に飛びます。</p>
+  <p>10時入園で、道に沿って歩いた距離から徒歩の時間を出しています。時刻は目安です。モンスターズ・インクのプレミアアクセス(14:05〜15:05)と、食事の予約(13:40・15:30・19:30)に合わせています。各行の「いま」はリアルタイムの待ち時間です。「地図で見る」で3Dの該当地点に飛びます。</p>
   <ol class="steps" id="steps"></ol>
 </section>
 
@@ -289,7 +289,8 @@ body{margin:0}
   <h2>プレミアアクセス(有料)</h2>
   <p>モンスターズ・インクを14時の枠で取得済みです。</p>
   <ul class="plain">
-    <li><b>モンスターズ・インク</b>: 14時の枠。10分前までに入口へ。</li>
+    <li><b>モンスターズ・インク</b>: 14:05〜15:05の枠。</li>
+    <li><b>食事の予約</b>: スキッパーズ・ギャレー 13:40〜13:50 / ボイラールーム・バイツ 15:30〜15:40 / トゥモローランド・テラス 19:30</li>
     <li><b>美女と野獣</b>: 枠が取れなかったので、並んで入る。</li>
   </ul>
   <p style="margin-top:8px">ホーンテッドマンションは「ホリデーナイトメアー」期間中(1/7まで)だけ対象。料金と空き枠は当日アプリで見ること。入園したらまず枠を確認する。</p>
@@ -301,7 +302,7 @@ body{margin:0}
     <li>最低8℃なので、朝と夜用の上着・手袋。雨具は念のため</li>
   </ul></details>
   <details><summary>当日の動き方</summary><ul class="plain">
-    <li>14時のモンスターズ・インクの枠に遅れない。ほかの乗り物は「待ち時間」タブの「いま」を見て決める</li>
+    <li>13:40のチキン、14:05のモンスターズ・インクに遅れない。ほかの乗り物は「待ち時間」タブの「いま」を見て決める</li>
     <li>食べ物は待ち時間が短い時間帯に買う。チュロスは冷めると味が落ちるので先に食べる</li>
     <li>21時閉園。帰りはパレード終わりの混雑を避けて20時台に出ると楽</li>
   </ul></details>
@@ -330,12 +331,14 @@ const SPOTS={
  z:{n:"チーズクリームプレッツェル(ジョリーフード・プラザ)",t:"food",lat:35.63327,lon:139.88048,a:"城前の広場",d:"シンデレラ城前のフードワゴン(アドベンチャーランド側)。クリスマス限定。"},
  f:{n:"ミッキーのフィルハーマジック",t:"ride",lat:35.6315,lon:139.88064,a:"ファンタジーランド",d:"屋内の3Dショー。待ち時間のわりに回転が早い。"},
  w:{n:"プーさんのハニーハント",t:"ride",lat:35.63051,lon:139.88031,a:"ファンタジーランド",d:"夜は待ちが下がりやすい。"},
+ sk:{n:"スキッパーズ・ギャレー(チキン)",t:"food",lat:35.6341,lon:139.8809,a:"アドベンチャーランド",approx:true,d:"予約済み 13:40〜13:50。位置はエリアの中の目安です。"},
+ tt:{n:"トゥモローランド・テラス(バーガー・夕食)",t:"food",lat:35.6334,lon:139.8793,a:"トゥモローランド",approx:true,d:"予約済み 19:30。位置はエリアの中の目安です。"},
  bb:{n:"美女と野獣“魔法のものがたり”",t:"ride",lat:35.6309,lon:139.87802,a:"ファンタジーランド",d:"いちばん待つ乗り物。開園直後に並ぶ。ガストンのタバーン(チョコチュロスの別の売り場)が近い。"},
- m:{n:"モンスターズ・インク「ライド&ゴーシーク!」",t:"ride",lat:35.63392,lon:139.87846,a:"トゥモローランド",d:"プレミアアクセス取得済み(14時の枠)。"},
+ m:{n:"モンスターズ・インク「ライド&ゴーシーク!」",t:"ride",lat:35.63392,lon:139.87846,a:"トゥモローランド",d:"プレミアアクセス取得済み。14:05〜15:05の枠。"},
  pc:{n:"ビッグポップ(BBポップコーン ソルティキャラメル)",t:"food",lat:35.63152,lon:139.87926,a:"トゥモローランド",d:"ポップコーン専門店。大きいサイズのBBポップコーンは、ストロベリーミルフィーユ・ソルティキャラメル・チェダーチーズの3種。値段は当日確認。美女と野獣から歩いてすぐ。"}
 };
-const META={e:["gate"],p:["star","peter"],h:["ghost","haunted"],c2:["churro","brulee"],c1:["churro","choco"],b:["coaster","bigthunder"],g:["gyoza","gyoza"],z:["pretzel","pretzel"],f:["note","phil"],w:["pot","pooh"],bb:["rose","bb"],m:["eye","monsters"],pc:["popcorn","popcorn"]};
-const SHORT={e:"入口",p:"ピーターパン",h:"ホーンテッド",c2:"ブリュレチュロス",c1:"チョコチュロス",b:"ビッグサンダー",g:"ギョウザドッグ",z:"プレッツェル",f:"フィルハーマジック",w:"プーさん",bb:"美女と野獣",m:"モンスターズ",pc:"ソルティキャラメル"};
+const META={e:["gate"],p:["star","peter"],h:["ghost","haunted"],c2:["churro","brulee"],c1:["churro","choco"],b:["coaster","bigthunder"],g:["gyoza","gyoza"],z:["pretzel","pretzel"],f:["note","phil"],w:["pot","pooh"],bb:["rose","bb"],m:["eye","monsters"],pc:["popcorn","popcorn"],sk:["fork"],tt:["fork"]};
+const SHORT={e:"入口",p:"ピーターパン",h:"ホーンテッド",c2:"ブリュレチュロス",c1:"チョコチュロス",b:"ビッグサンダー",g:"ギョウザドッグ",z:"プレッツェル",f:"フィルハーマジック",w:"プーさん",bb:"美女と野獣",m:"モンスターズ",pc:"ソルティキャラメル",sk:"スキッパーズ",tt:"テラス夕食"};
 for(const k in META){SPOTS[k].icon=META[k][0];SPOTS[k].img=META[k][1];SPOTS[k].short=SHORT[k]}
 const ICON={
  gate:'<path d="M6 21V4h11l-2.5 4L17 12H6"/>',
@@ -350,6 +353,7 @@ const ICON={
  gyoza:'<path d="M3 16c0-5 4-9 9-9s9 4 9 9z"/><path d="M7 16v-3M10 16v-5M13 16v-5M16 16v-3"/>',
  popcorn:'<path d="M6 11h12l-1.5 10h-9z"/><path d="M9 11v10M15 11v10"/><circle cx="8" cy="8" r="2.5"/><circle cx="12" cy="6.5" r="2.5"/><circle cx="16" cy="8" r="2.5"/>',
  pretzel:'<path d="M12 20c-4 0-8-3-6-8 1.5-4 6-1 6 2 0-3 4.5-6 6-2 2 5-2 8-6 8z"/><path d="M8 11c1-4 7-4 8 0"/>',
+ fork:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-3 5-3 8h3v10"/>',
  plus:'<path d="M12 6v12M6 12h12"/>',
  bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>'
 };
@@ -380,18 +384,20 @@ const AREACOL=[0xd9743a,0xb8860b,0xa0522d,0x3f8f55,0x3d63c9,0xd6477f,0x1f95ad];
 const TINTS=[0xd8bba9,0xdcc895,0xd0b48f,0xbccaa3,0xbcc6df,0xe6bdc7,0xb7ccd9];
 const STEPS=[
  {id:"e",time:"10:00",title:"入園",sub:"まっすぐ美女と野獣へ。プレミアアクセスは取れなかったので、並んで入る"},
- {id:"bb",time:"10:10",title:"美女と野獣",sub:"開園直後に並ぶ。「いまの待ち」を見て、長すぎれば後回しにする"},
+ {id:"bb",time:"10:10",title:"美女と野獣",sub:"開園直後に並ぶ。「いま」の待ちを見て、長すぎれば後回しにする"},
  {id:"pc",time:"12:00",title:"ビッグポップコーン(ソルティキャラメル)",sub:"ビッグポップ(トゥモローランド)。美女と野獣から歩いてすぐ"},
  {id:"p",time:"12:20",title:"ピーターパン空の旅",sub:"いまの待ちを見て判断"},
  {id:"f",time:"13:10",title:"ミッキーのフィルハーマジック",sub:"屋内で休める。短い待ちで入れる"},
- {id:"m",time:"14:00",title:"モンスターズ・インク",sub:"プレミアアクセス取得済み。14時の枠で入る",pa:true},
- {id:"h",time:"14:40",title:"ホーンテッドマンション",sub:"いまの待ちを見て判断"},
- {id:"c2",time:"15:50",title:"クリームブリュレ風チュロス",sub:"グランマ・サラのキッチン。すぐ隣"},
- {id:"c1",time:"16:00",title:"チョコレートチュロス",sub:"ラケッティのラクーンサルーン"},
- {id:"b",time:"16:20",title:"ビッグサンダー・マウンテン",sub:"プレミアアクセスは未取得。いまの待ちを見て判断"},
- {id:"g",time:"17:00",title:"ギョウザドッグ",sub:"アドベンチャーランドで遅めの昼ごはん"},
- {id:"z",time:"17:25",title:"チーズクリームプレッツェル",sub:"城前の広場に戻りながら"},
- {id:"w",time:"17:45",title:"プーさんのハニーハント",sub:"夜は待ちが下がりやすい。いまの待ちを見て判断"}
+ {id:"sk",time:"13:40",title:"スキッパーズ・ギャレー(チキン)",sub:"予約済み 13:40〜13:50",tag:"予約"},
+ {id:"m",time:"14:05",title:"モンスターズ・インク",sub:"プレミアアクセス取得済み。14:05〜15:05の枠で入る",tag:"PA"},
+ {id:"g",time:"15:30",title:"ギョウザドッグ(ボイラールーム・バイツ)",sub:"予約済み 15:30〜15:40",tag:"予約"},
+ {id:"z",time:"15:55",title:"チーズクリームプレッツェル",sub:"城前の広場に戻りながら"},
+ {id:"b",time:"16:15",title:"ビッグサンダー・マウンテン",sub:"プレミアアクセスは未取得。いまの待ちを見て判断"},
+ {id:"c2",time:"17:20",title:"クリームブリュレ風チュロス",sub:"グランマ・サラのキッチン。列の長さを見て並ぶ(売り場の待ち時間は公式にも出ない)"},
+ {id:"c1",time:"17:30",title:"チョコレートチュロス",sub:"ラケッティのラクーンサルーン。すぐ近く"},
+ {id:"h",time:"17:45",title:"ホーンテッドマンション",sub:"いまの待ちを見て判断"},
+ {id:"w",time:"18:30",title:"プーさんのハニーハント",sub:"夜は待ちが下がりやすい。いまの待ちを見て判断"},
+ {id:"tt",time:"19:30",title:"トゥモローランド・テラス(バーガー・夕食)",sub:"予約済み 19:30",tag:"予約"}
 ];
 const WAITS=[
  ["美女と野獣","bb","PA",[110,135,115,80]],
@@ -429,7 +435,7 @@ STEPS.forEach((st,i)=>{
   li.querySelector(".time").textContent=st.time;
   li.querySelector(".th").innerHTML=thumb(st.id);
   const h=li.querySelector("h3");h.textContent=i+". "+st.title;
-  if(st.pa){const b=document.createElement("span");b.className="pa";b.textContent="PA";h.appendChild(b)}
+  if(st.tag){const b=document.createElement("span");b.className="pa";b.textContent=st.tag;h.appendChild(b)}
   li.querySelector(".sub").textContent=st.sub;
   st.walkEl=li.querySelector(".walk");li.querySelector("[data-live]").dataset.live=LIVE_IDS[st.id]?st.id:"";
   if(i===0)st.walkEl.textContent="";
@@ -863,7 +869,7 @@ tabs.forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
     const st=STEPS[i],s=SPOTS[st.id];
     const kind=s.t==="food"?"食べ物":s.t==="ride"?"乗り物":"入口";
     const w=WAITS.find(r=>r[1]===st.id);
-    return '<button class="x" aria-label="閉じる">×</button><div class="cardrow"><div class="cardph">'+thumb(st.id)+'</div><div><h3>'+(i?i+". ":"")+esc(s.n)+(st.pa?'<span class="pa">PA</span>':'')+'</h3>'+
+    return '<button class="x" aria-label="閉じる">×</button><div class="cardrow"><div class="cardph">'+thumb(st.id)+'</div><div><h3>'+(i?i+". ":"")+esc(s.n)+(st.tag?'<span class="pa">'+st.tag+'</span>':'')+'</h3>'+
       '<div class="meta">'+kind+" / "+s.a+" / "+st.time+'ごろ'+(s.approx?" / 位置は目安":"")+'</div>'+
       ('<div class="liveb '+liveClass(st.id)+'">'+(liveText(st.id)?'いま '+liveText(st.id):'')+'</div>')+(w?'<div>'+SLOTS.map((t,k)=>'<span class="wchip">'+t+' '+w[3][k]+'分</span>').join("")+'</div>':"")+
       '</div></div><p>'+esc(s.d)+'</p>'+(s.price?'<p>値段: '+esc(s.price)+'</p>':"")+
