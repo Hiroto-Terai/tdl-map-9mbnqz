@@ -457,7 +457,7 @@ async function fetchLive(){
     const j=await r.json();
     for(const [id,prefix] of Object.entries(LIVE_IDS)){
       const e=j.liveData.find(x=>x.id.startsWith(prefix));
-      if(e)live.data[id]={status:e.status,wait:e.queue&&e.queue.STANDBY?e.queue.STANDBY.waitTime:null};
+      if(e){const wt=Number(e.queue&&e.queue.STANDBY?e.queue.STANDBY.waitTime:NaN);live.data[id]={status:e.status,wait:Number.isFinite(wt)?Math.round(wt):null}}
     }
     live.at=new Date();live.error=false;
   }catch(e){live.error=true}
